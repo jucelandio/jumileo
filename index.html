@@ -191,6 +191,18 @@ section{padding:96px 0}
 .mat h3{font-size:clamp(22px,2.8vw,30px);margin:10px 0 8px;color:#fff}
 .mat p{color:#B4C3BF;margin:0;max-width:62ch}
 @media(max-width:760px){.mat{grid-template-columns:minmax(0,1fr)}}
+.habs{display:grid;gap:8px;margin-top:20px}
+.habs span{display:flex;gap:10px;align-items:center;background:#16222A;border:1px solid #2C3F47;border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600;color:#E9EFED}
+.habs svg{flex:none}
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.pilares div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);border-radius:14px;padding:18px}
+.pilares b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-bottom:6px}
+.pilares span{color:var(--muted);font-size:14.5px;line-height:1.5}
+@media(max-width:1000px){.pilares{grid-template-columns:minmax(0,1fr)}}
+.comp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.comp li{display:flex;gap:10px;font-size:15.5px}
+.comp li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304120E' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:600px){.comp{grid-template-columns:minmax(0,1fr)}}
 /* perguntas */
 .faq{max-width:860px}
 details{border-top:1px solid var(--line);padding:6px 0}
@@ -412,21 +424,35 @@ footer b{color:#fff}
  </div>
 </section>
 
-<section id="responsavel" class="resp" style="padding-top:0">
+<section id="responsavel" class="resp">
  <div class="w">
   <div class="cartao">
    <!-- FOTO: suba no repositório um arquivo chamado foto-campo.jpg (sua foto em campo, com EPI). Ela aparece aqui sozinha. -->
    <figure class="foto"><img src="foto-campo.jpg" alt="Eng. Jucelandio Sena Pires em campo" onerror="this.remove()"></figure>
-   <svg viewBox="0 0 300 400" aria-hidden="true"><g fill="#fff"><rect x="208" y="108" width="84" height="84" rx="22"/><rect x="8" y="208" width="84" height="84" rx="22"/><rect x="208" y="208" width="84" height="84" rx="22"/><rect x="8" y="308" width="84" height="84" rx="22"/><rect x="108" y="308" width="84" height="84" rx="22"/><rect x="208" y="308" width="84" height="84" rx="22"/></g><rect x="208" y="8" width="84" height="84" rx="22" fill="#14A889"/></svg>
    <b>Eng. Jucelandio Sena Pires</b>
-   <div class="reg">Segurança do Trabalho e Engenharia Mecânica · CREA-BA</div>
-   <ul><li>Segurança do trabalho em obras e manutenção pesada</li><li>Máquinas, içamento e frotas</li><li>Planos de manutenção com ART</li></ul>
+   <div class="reg">Engenheiro responsável técnico</div>
+   <div class="habs">
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14A889" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Engenharia de Segurança do Trabalho · CREA-BA</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14A889" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Engenharia Mecânica · CREA-BA</span>
+   </div>
+   <a class="btn p" href="#contato" style="margin-top:22px;width:100%">Falar com o engenheiro</a>
   </div>
   <div>
    <h2>Quem assina o seu serviço</h2>
-   <p class="lead">A Jumileo é a marca do meu trabalho como engenheiro, com um método fixo: levantamento no campo, análise de risco com base na norma, plano de ação com prazo e ART registrada.</p>
-   <p>Atuo no dia a dia de campo, onde o risco é real e o documento precisa funcionar fora do papel. Por isso cada entrega cita a norma e o item, traz um plano de ação que a equipe consegue cumprir e sai com a ART em meu nome.</p>
-   <p>Os serviços de engenharia são prestados por mim, como engenheiro com registro no CREA-BA em segurança do trabalho e engenharia mecânica.</p>
+   <p class="lead">Quem faz o levantamento é quem assina. Você fala direto com o engenheiro responsável, do primeiro contato à entrega da ART.</p>
+   <div class="pilares">
+    <div><b>Experiência de campo</b><span>Atuação como supervisor de segurança do trabalho em construção e manutenção ferroviária: frentes de obra, máquinas pesadas, içamento e trabalho em altura no dia a dia.</span></div>
+    <div><b>Duas habilitações</b><span>Registro no CREA-BA em engenharia de segurança do trabalho e em engenharia mecânica. O mesmo engenheiro avalia o risco e a máquina.</span></div>
+    <div><b>Sigilo dos seus dados</b><span>Documentos, fotos e informações da sua empresa ficam só no seu processo, como pede a LGPD. Nada vai para as redes sem autorização por escrito.</span></div>
+   </div>
+   <h3 style="margin:30px 0 14px">Compromissos de quem assina</h3>
+   <ul class="comp">
+    <li>Assino só o que conferi no campo ou nos documentos da empresa.</li>
+    <li>Cada exigência aponta a norma e o item.</li>
+    <li>Escopo, prazo e valor ficam escritos na proposta.</li>
+    <li>Todo serviço de engenharia sai com ART registrada.</li>
+    <li>Resposta no mesmo dia útil.</li>
+   </ul>
   </div>
  </div>
 </section>
