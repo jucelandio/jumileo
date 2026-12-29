@@ -36,15 +36,54 @@ def test_whatsapp_no_site():
     assert "55DDDNUMERO" not in txt
     assert "(73) 98837-3036" in txt
 
-def test_json_ld():
+def _grafo():
     txt,_=checar("index.html")
     m=re.search(r'<script type="application/ld\+json">(.*?)</script>',txt,re.S)
-    d=json.loads(m.group(1))
+    return txt,{n["@type"]:n for n in json.loads(m.group(1))["@graph"]}
+
+def test_json_ld():
+    txt,g=_grafo()
+    d=g["ProfessionalService"]
     assert d["telephone"]=="+55-73-98837-3036"
     assert d["email"]=="jumileo.sstmec@gmail.com"
+    assert d["areaServed"]["name"]=="Brasil"
+    # a marca não é empresa registrada no CREA: o registro é do engenheiro
+    assert "empresa registrada" not in json.dumps(g,ensure_ascii=False).lower()
+    assert g["Person"]["name"]=="Jucelandio Sena Pires"
+
+def test_faq_igual_a_pagina():
+    txt,g=_grafo()
+    perguntas=re.findall(r"<details><summary>(.*?)</summary>",txt)
+    assert [q["name"] for q in g["FAQPage"]["mainEntity"]]==perguntas
+
+def test_servicos_no_html_sem_javascript():
+    # robôs de IA e buscadores que não rodam JavaScript precisam ler a lista de serviços
+    txt,g=_grafo()
+    sem_js=re.sub(r"<script.*?</script>","",txt,flags=re.S)
+    for s in ("Inspeção de munck, guindauto e ponte rolante","PGR com riscos psicossociais","Apreciação de risco e adequação","Planos de manutenção preventiva"):
+        assert s in sem_js, s
+    nomes=[o["itemOffered"]["name"] for o in g["ProfessionalService"]["hasOfferCatalog"]["itemListElement"]]
+    assert len(nomes)==sem_js.count('<li><span>')
+
+def test_cabecalho_para_busca():
+    txt,_=checar("index.html")
+    titulo=re.search(r"<title>(.*?)</title>",txt).group(1)
+    desc=re.search(r'<meta name="description" content="([^"]*)"',txt).group(1)
+    assert "Jumileo" in titulo and len(titulo)<=75, titulo
+    assert 70<=len(desc)<=160, len(desc)
+    assert txt.count("<h1")==1
+    for nome in ("index.html","checklist-nr12.html"):
+        assert "self.claude" not in (RAIZ/nome).read_text(encoding="utf-8")
+
+def test_llms_txt():
+    t=(RAIZ/"llms.txt").read_text(encoding="utf-8")
+    assert t.startswith("# Jumileo")
+    assert "(73) 98837-3036" in t and "jumileo.sstmec@gmail.com" in t
+    for p in ("remoto","à distância","empresa registrada no crea"):
+        assert p not in t.lower(), p
 
 def test_palavras_proibidas():
-    for nome in ("index.html","checklist-nr12.html"):
+    for nome in ("index.html","checklist-nr12.html","llms.txt"):
         t=(RAIZ/nome).read_text(encoding="utf-8").lower()
         for p in ("remoto","à distância","empresa registrada no crea"):
             assert p not in t, (nome,p)
