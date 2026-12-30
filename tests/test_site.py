@@ -88,6 +88,15 @@ def test_palavras_proibidas():
         for p in ("remoto","à distância","empresa registrada no crea"):
             assert p not in t, (nome,p)
 
+def test_melhorias_de_design():
+    txt,_=checar("index.html")
+    h1=re.sub(r"<[^>]+>","",re.search(r"<h1>(.*?)</h1>",txt,re.S).group(1))
+    assert len(h1.split())<=12, h1             # título curto deixa o botão à vista
+    assert "Enviar pelo WhatsApp" in txt       # formulário vai primeiro pelo WhatsApp
+    assert 'id="f-email"' in txt               # e-mail continua como segunda opção
+    assert "wa.me/5573988373036?text=" in txt
+    assert ".barra.some" in txt and "IntersectionObserver" in txt   # barra some no contato
+
 if __name__=="__main__":
     falhas=0
     for n,f in list(globals().items()):
