@@ -17,7 +17,14 @@
 ## Páginas
 
 - [Página principal](https://jucelandio.github.io/jumileo/): serviços, entregas, caso real, perguntas frequentes e contato.
+- [Laudo e inspeção de munck e guindauto](https://jucelandio.github.io/jumileo/inspecao-munck-guindauto.html): laudo de capacidade de carga com vistoria, plano de manutenção e checklists, com ART.
+- [Laudo NR-12 de máquinas](https://jucelandio.github.io/jumileo/laudo-nr12.html): inventário, apreciação de risco (ABNT NBR ISO 12100) e plano de adequação, com vistoria no local e ART.
+- [PGR com riscos psicossociais](https://jucelandio.github.io/jumileo/pgr-nr1-riscos-psicossociais.html): inventário de riscos, avaliação psicossocial e plano de ação, com ART.
 - [Checklist NR-12 grátis](https://jucelandio.github.io/jumileo/checklist-nr12.html): 28 itens da NR-12 para conferir máquinas. Não substitui o laudo com ART.
+
+## Cidades
+
+- Bahia: Salvador, Feira de Santana, Vitória da Conquista, Itabuna, Ilhéus e Jequié. Atuação em todo o Brasil.
 
 ## Contato
 

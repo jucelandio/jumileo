@@ -26,7 +26,7 @@ def checar(nome):
     return txt, c
 
 def test_html_bem_formado():
-    for nome in ("index.html","checklist-nr12.html"): checar(nome)
+    for nome in ("index.html","checklist-nr12.html")+PAGINAS_SERVICO: checar(nome)
 
 def test_whatsapp_no_site():
     txt,c=checar("index.html")
@@ -83,7 +83,7 @@ def test_llms_txt():
         assert p not in t.lower(), p
 
 def test_palavras_proibidas():
-    for nome in ("index.html","checklist-nr12.html","llms.txt"):
+    for nome in ("index.html","checklist-nr12.html","llms.txt")+PAGINAS_SERVICO:
         t=(RAIZ/nome).read_text(encoding="utf-8").lower()
         for p in ("remoto","à distância","empresa registrada no crea"):
             assert p not in t, (nome,p)
@@ -96,6 +96,40 @@ def test_melhorias_de_design():
     assert 'id="f-email"' in txt               # e-mail continua como segunda opção
     assert "wa.me/5573988373036?text=" in txt
     assert ".barra.some" in txt and "IntersectionObserver" in txt   # barra some no contato
+
+PAGINAS_SERVICO=("inspecao-munck-guindauto.html","laudo-nr12.html","pgr-nr1-riscos-psicossociais.html")
+CIDADES=("Salvador","Feira de Santana","Vitória da Conquista","Itabuna","Ilhéus","Jequié")
+
+def test_paginas_de_servico():
+    sitemap=(RAIZ/"sitemap.xml").read_text(encoding="utf-8")
+    llms=(RAIZ/"llms.txt").read_text(encoding="utf-8")
+    home,_=checar("index.html")
+    for nome in PAGINAS_SERVICO:
+        txt,c=checar(nome)
+        url="https://jucelandio.github.io/jumileo/"+nome
+        assert f'<link rel="canonical" href="{url}">' in txt, nome
+        assert url in sitemap and url in llms, nome
+        assert f'href="{nome}"' in home, nome          # a página principal aponta para a de serviço
+        assert txt.count("<h1")==1, nome
+        titulo=re.search(r"<title>(.*?)</title>",txt).group(1)
+        desc=re.search(r'<meta name="description" content="([^"]*)"',txt).group(1)
+        assert "Jumileo" in titulo and len(titulo)<=75, titulo
+        assert 70<=len(desc)<=160, (nome,len(desc))
+        for cidade in CIDADES: assert cidade in txt, (nome,cidade)
+        assert "Atuação em todo o Brasil" in txt, nome
+        visivel=re.sub(r"<script.*?</script>","",txt,flags=re.S)
+        assert not re.search(r"(?i)remot|à distância|a distância",visivel), nome   # regra da marca
+        assert "empresa registrada" not in txt.lower(), nome
+        wa=[l for l in c.links if l.startswith("https://wa.me/")]
+        assert wa and all(l.startswith(WA) for l in wa), nome
+        g={n["@type"]:n for n in json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',txt,re.S).group(1))["@graph"]}
+        assert g["Service"]["provider"]["@id"]=="https://jucelandio.github.io/jumileo/#jumileo"
+        assert [q["name"] for q in g["FAQPage"]["mainEntity"]]==re.findall(r"<details><summary>(.*?)</summary>",txt)
+
+def test_laudo_so_com_vistoria():
+    for nome in ("inspecao-munck-guindauto.html","laudo-nr12.html"):
+        txt,_=checar(nome)
+        assert "vistoria" in txt.lower(), nome
 
 if __name__=="__main__":
     falhas=0
