@@ -6,7 +6,7 @@
 <title>Checklist NR-12 grátis · Jumileo Consultoria</title>
 <meta name="description" content="Checklist gratuito de NR-12 para conferir máquinas e equipamentos: arranjo físico, elétrica, partida e parada, proteções, parada de emergência, manutenção, sinalização, manuais, procedimentos, capacitação e inventário.">
 <meta property="og:title" content="Checklist NR-12 grátis · Jumileo Consultoria">
-<meta property="og:description" content="Confira as máquinas da sua empresa item por item da NR-12. Grátis, direto no navegador.">
+<meta property="og:description" content="Confira as máquinas da sua empresa item por item da NR-12. Grátis, no navegador ou em PDF para imprimir.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jucelandio.github.io/jumileo/checklist-nr12.html">
 <meta property="og:image" content="https://jucelandio.github.io/jumileo/og-imagem.png">
@@ -48,6 +48,7 @@ h1{font:800 clamp(28px,4.5vw,40px)/1.08 "Inter Tight",Inter,sans-serif;letter-sp
 .res .w{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;border:0;font-size:15px;cursor:pointer;font-family:Inter,sans-serif}
 .btn.p{background:var(--verde);color:#04120E}.btn.s{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
+.baixar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--noite);color:#fff;border-radius:14px;padding:16px 18px;margin:18px 0}.baixar-b{display:flex;gap:8px;flex-wrap:wrap}.btn.w{background:#fff;color:var(--noite)}
 footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px}
 @media print{.res,.noprint{display:none}body{background:#fff;font-size:12px}.bloco{border-color:#bbb}.top{padding:14px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bloco h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
@@ -59,8 +60,9 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px}
 </div></header>
 <main class="w">
  <h1>Checklist NR-12: confira suas máquinas item por item</h1>
- <p class="lead">Use uma folha por máquina. Marque cada item e, no fim, veja quantos pontos pedem atenção. Os números entre parênteses são os itens da NR-12 no texto publicado pelo Ministério do Trabalho e Emprego.</p>
- <div class="aviso"><b>Importante:</b> este checklist é um apoio para a sua conferência. Ele não substitui a apreciação de risco nem o laudo técnico com ART feitos por profissional legalmente habilitado.</div>
+ <p class="lead">Use uma folha por máquina. Marque cada item aqui no celular ou baixe o PDF para imprimir. No fim, veja quantos pontos pedem atenção. Os números entre parênteses são os itens da NR-12 no texto publicado pelo Ministério do Trabalho e Emprego.</p>
+ <div class="baixar noprint"><div><b>Prefere papel?</b> Baixe o checklist pronto para imprimir, com 34 itens, a referência de cada item na NR-12 e espaço para observações.</div><div class="baixar-b"><a class="btn p" href="checklist-nr12-jumileo.pdf" download>Baixar PDF</a><a class="btn w" href="checklist-nr12-jumileo.docx" download>Baixar Word</a></div></div>
+ <div class="aviso"><b>Importante:</b> este checklist é um apoio para a sua conferência. Ele não substitui a inspeção, a apreciação de riscos nem o laudo técnico com ART feitos por profissional legalmente habilitado. Máquinas com anexo próprio na NR-12, como prensas (Anexo VIII) e injetoras (Anexo IX), têm exigências a mais.</div>
  <div class="dados">
   <label>Máquina ou equipamento<input id="c-maq"></label>
   <label>Local ou setor<input id="c-local"></label>
@@ -74,49 +76,201 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px}
 </div></div>
 <footer class="w">
  Jumileo Consultoria em Segurança do Trabalho e Mecânica · Eng. Jucelandio Sena Pires, CREA-BA · Atuação em todo o Brasil<br>
- Base: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/NR12atualizada2023.pdf">texto da NR-12 no site do MTE</a>, com alterações até a Portaria MTP nº 4.219/2022. Confira sempre a versão vigente.
+ Base: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-12-atualizada-2022-1.pdf">texto da NR-12 no site do MTE</a>, redação da Portaria SEPRT nº 916/2019, com alterações até a Portaria MTP nº 4.219/2022. Confira sempre a versão vigente.
 </footer>
 <script>
 {
 const B=[
- ["Arranjo físico e instalações","12.2",[
-  ["As áreas de circulação estão demarcadas e livres de obstáculos","12.2"],
-  ["A distância entre máquinas permite operar, abastecer e fazer manutenção com segurança","12.2"],
-  ["As máquinas estacionárias estão fixadas e estáveis","12.2"]]],
- ["Instalações elétricas","12.3",[
-  ["A máquina e o painel estão aterrados","12.3"],
-  ["Painéis fechados, sem partes energizadas expostas","12.3.8"],
-  ["A chave geral não é usada como botão de partida e parada","12.3"]]],
- ["Partida, acionamento e parada","12.4",[
-  ["Os comandos ficam fora da zona de perigo","12.4"],
-  ["A máquina não volta a funcionar sozinha quando a energia retorna","12.4.2"],
-  ["Comando bimanual, quando exigido, funciona como previsto","12.4.3"]]],
- ["Proteções e sistemas de segurança","12.5",[
-  ["As zonas de perigo têm proteção fixa ou móvel","12.5"],
-  ["Proteções móveis têm intertravamento onde a norma exige","12.5.6"],
-  ["As proteções foram escolhidas com base na apreciação de risco","12.1.9 e 12.5.2"],
-  ["Todas as proteções voltaram ao lugar depois da última manutenção","12.5"]]],
- ["Parada de emergência","12.6",[
-  ["Há dispositivo de parada de emergência acessível ao operador","12.6.1"],
-  ["Depois de acionado, o religamento exige rearme manual","12.6.8"]]],
- ["Manutenção e inspeção","12.11",[
-  ["A manutenção segue o manual do fabricante","12.11"],
-  ["As manutenções ficam registradas e disponíveis","12.11.2"],
-  ["Há bloqueio e etiquetagem das energias antes de intervir","12.11.3"]]],
- ["Sinalização","12.12",[
-  ["Os riscos estão sinalizados na máquina","12.12"],
-  ["Avisos e instruções estão em português","12.12.4"],
-  ["A plaqueta de identificação está legível","12.12.7"]]],
- ["Manuais e procedimentos","12.13 e 12.14",[
-  ["O manual de instruções está disponível","12.13.1"],
-  ["Existem procedimentos de trabalho por escrito para a máquina","12.14.1"],
-  ["O operador inspeciona a máquina no início do turno","12.14.2"]]],
- ["Capacitação","12.16",[
-  ["Só trabalhadores autorizados operam ou intervêm na máquina","12.16.1"],
-  ["Os operadores receberam capacitação antes de assumir a função","12.16.2 e 12.16.3"],
-  ["A reciclagem é feita quando há mudança ou quando a norma exige","12.16.8"]]],
- ["Inventário","12.18",[
-  ["A empresa tem inventário atualizado das máquinas","12.18.1"]]]
+ [
+  "Documentos e organização",
+  "12.13, 12.14 e 12.18",
+  [
+   [
+    "A empresa tem uma relação atualizada das suas máquinas e equipamentos",
+    "12.18.1"
+   ],
+   [
+    "O manual de instruções da máquina está em português e disponível no local de trabalho",
+    "12.13.1 e 12.13.2"
+   ],
+   [
+    "Os sistemas de segurança foram escolhidos com base na apreciação de riscos desta máquina",
+    "12.1.9 e 12.5.2"
+   ],
+   [
+    "Existe procedimento de trabalho e segurança escrito para esta máquina",
+    "12.14.1"
+   ]
+  ]
+ ],
+ [
+  "Local e instalação",
+  "12.2",
+  [
+   [
+    "As áreas de circulação estão demarcadas e livres de materiais e obstáculos",
+    "12.2.1 e 12.2.1.2"
+   ],
+   [
+    "Há espaço em volta da máquina para operar, ajustar, manter e limpar com segurança",
+    "12.2.2"
+   ],
+   [
+    "O piso está firme, limpo, sem óleo, buracos ou desníveis perto da máquina",
+    "12.2.4"
+   ],
+   [
+    "A máquina está bem fixada e estável (não balança nem anda durante o uso)",
+    "12.2.6"
+   ]
+  ]
+ ],
+ [
+  "Parte elétrica",
+  "12.3",
+  [
+   [
+    "As partes metálicas que podem ficar energizadas estão aterradas",
+    "12.3.2"
+   ],
+   [
+    "Os cabos de alimentação estão protegidos contra pancada, atrito, óleo e calor, sem emendas expostas",
+    "12.3.4"
+   ],
+   [
+    "O quadro de comando fica com a porta fechada e tem sinalização de risco de choque elétrico",
+    "12.3.5"
+   ]
+  ]
+ ],
+ [
+  "Comandos e partida",
+  "12.4",
+  [
+   [
+    "Os botões de partida, parada e acionamento ficam fora da zona de perigo e não são acionados sem querer",
+    "12.4.1"
+   ],
+   [
+    "A máquina não volta a funcionar sozinha quando a energia é ligada ou retorna",
+    "12.4.2"
+   ],
+   [
+    "Se tem comando bimanual: os dois botões precisam ser apertados juntos e a máquina para ao soltar qualquer um",
+    "12.4.3"
+   ]
+  ]
+ ],
+ [
+  "Proteções das zonas de perigo",
+  "12.5",
+  [
+   [
+    "Correias, polias, correntes, engrenagens e eixos têm proteção que impede o acesso por todos os lados",
+    "12.5.9"
+   ],
+   [
+    "As proteções fixas estão no lugar, inteiras e presas, e só saem com ferramenta",
+    "12.5.4 e 12.5.11"
+   ],
+   [
+    "As proteções móveis (portas, tampas) têm intertravamento: abriu, a parte perigosa para",
+    "12.5.7"
+   ],
+   [
+    "As proteções não deixam a mão ou o corpo alcançar o ponto de perigo e não têm cantos cortantes",
+    "12.5.11"
+   ],
+   [
+    "Sensores, cortinas de luz e chaves de segurança funcionam e não estão burlados (jumper, fita, calço)",
+    "12.5.2"
+   ],
+   [
+    "Onde há risco de projeção de peças, cavacos ou fluidos, existe proteção contra a projeção",
+    "12.5.10"
+   ]
+  ]
+ ],
+ [
+  "Parada de emergência",
+  "12.6",
+  [
+   [
+    "O botão de emergência está visível, fácil de alcançar e desobstruído",
+    "12.6.1 e 12.6.2"
+   ],
+   [
+    "Ao apertar a emergência, a máquina para logo, mesmo com outro comando acionado",
+    "12.6.3"
+   ],
+   [
+    "Depois da emergência, a máquina só volta com rearme manual, após resolver a causa",
+    "12.6.8"
+   ]
+  ]
+ ],
+ [
+  "Componentes pressurizados e outros riscos",
+  "12.7 e 12.10",
+  [
+   [
+    "Mangueiras e tubulações hidráulicas e pneumáticas estão sem vazamento e protegidas contra impacto",
+    "12.7.1 e 12.7.2"
+   ],
+   [
+    "As mangueiras têm a pressão máxima de trabalho indicada",
+    "12.7.3"
+   ],
+   [
+    "Superfícies quentes, ruído, vibração, poeira e produtos perigosos da máquina têm medida de controle",
+    "12.10"
+   ]
+  ]
+ ],
+ [
+  "Manutenção e bloqueio",
+  "12.11",
+  [
+   [
+    "A manutenção segue o manual do fabricante e é feita por profissional habilitado ou qualificado",
+    "12.11.1"
+   ],
+   [
+    "Cada manutenção fica registrada (data, serviço, peças trocadas e responsável)",
+    "12.11.2"
+   ],
+   [
+    "Em manutenção, ajuste ou limpeza: máquina parada, energias isoladas e descarregadas, bloqueio com cadeado e etiqueta",
+    "12.11.3"
+   ],
+   [
+    "Partes basculantes ou articuladas abertas ficam presas com trava mecânica durante a intervenção",
+    "12.11.3, alínea e"
+   ]
+  ]
+ ],
+ [
+  "Sinalização e pessoas",
+  "12.12, 12.14 e 12.16",
+  [
+   [
+    "A máquina tem sinalização de segurança visível e fácil de entender",
+    "12.12.1 e 12.12.2"
+   ],
+   [
+    "O operador foi capacitado para esta máquina antes de assumir a função e está autorizado a operá-la",
+    "12.16.1 e 12.16.3"
+   ],
+   [
+    "O operador faz a inspeção de rotina no início de cada turno e para a máquina se achar defeito",
+    "12.14.2"
+   ],
+   [
+    "Máquina autopropelida: o operador tem cartão de identificação com nome, função e foto",
+    "12.16.10"
+   ]
+  ]
+ ]
 ];
 let n=0;
 document.getElementById('lista').innerHTML=B.map(([t,ref,its])=>`<section class="bloco"><h2>${t}<span>NR-12, ${ref}</span></h2>${its.map(([x,r])=>{n++;return `<div class="item"><div>${x}<small>Item ${r}</small></div><div class="op" role="radiogroup" aria-label="${x}">${['Sim','Não','N/A'].map(o=>`<label><input type="radio" name="q${n}" id="q${n}-${o.replace('/','')}" value="${o}">${o}</label>`).join('')}</div></div>`}).join('')}</section>`).join('');

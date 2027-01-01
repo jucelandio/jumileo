@@ -97,6 +97,15 @@ def test_melhorias_de_design():
     assert "wa.me/5573988373036?text=" in txt
     assert ".barra.some" in txt and "IntersectionObserver" in txt   # barra some no contato
 
+
+def test_checklist_nr12_para_baixar():
+    txt,c=checar("checklist-nr12.html")
+    for arq in ("checklist-nr12-jumileo.pdf","checklist-nr12-jumileo.docx"):
+        assert arq in c.links, arq
+        assert (RAIZ/arq).stat().st_size>10000, arq
+    itens=re.findall(r'\[\s*"[^"\[\]]+",\s*"12[^"]*"\s*\]',txt)
+    assert len(itens)==34, len(itens)            # mesmos 34 itens do PDF
+
 PAGINAS_SERVICO=("inspecao-munck-guindauto.html","laudo-nr12.html","pgr-nr1-riscos-psicossociais.html")
 CIDADES=("Salvador","Feira de Santana","Vitória da Conquista","Itabuna","Ilhéus","Jequié")
 
